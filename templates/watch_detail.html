@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ watch }}{% endblock %}
+{% block content %}
+<h1>{{ watch }}</h1>
+<p>Бренд: {{ watch.brand.name }}</p>
+<p>Рік: {{ watch.release_year }}</p>
+<p>Механізм: {{ watch.get_movement_display }}</p>
+<p>Ціна: ${{ watch.price }}</p>
+<p>Особливості:
+  {% for f in watch.features.all %}{{ f }}{% if not forloop.last %}, {% endif %}{% empty %}немає{% endfor %}
+</p>
+<p>{{ watch.description }}</p>
+<a href="{% url 'watch_list' %}">← Назад</a>
+{% endblock %}

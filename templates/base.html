@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Магазин годинників{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    .flagship { color: #b8860b; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'watch_list' %}">Годинники</a>
+    <a href="{% url 'brand_list' %}">Бренди</a>
+    <a href="/admin/">Адмінка</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

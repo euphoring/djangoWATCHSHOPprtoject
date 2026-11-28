@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Бренди</h1>
+{% for brand in brands %}
+  <h2>{{ brand.name }}, {{ brand.country }}, з {{ brand.founded_year }}</h2>
+  <p>{{ brand.description }}</p>
+  <ul>
+    {% for watch in brand.watches.all %}
+      <li>
+        <a href="{% url 'watch_detail' watch.pk %}">{{ watch.model_name }}</a>
+        {% if watch.is_flagship %}<span class="flagship">★</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% empty %}
+  <p>Брендів ще немає</p>
+{% endfor %}
+{% endblock %}

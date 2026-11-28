@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Магазин годинників</h1>
+<ul>
+  {% for watch in watches %}
+    <li>
+      <a href="{% url 'watch_detail' watch.pk %}">{{ watch }}</a>
+      {% if watch.is_flagship %}<span class="flagship">★ флагман</span>{% endif %}
+    </li>
+  {% empty %}
+    <li>Годинників ще немає</li>
+  {% endfor %}
+</ul>
+{% endblock %}
