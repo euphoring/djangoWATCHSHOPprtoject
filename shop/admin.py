@@ -1,10 +1,7 @@
 from django.contrib import admin
-
 from .models import Brand, Feature, Watch
-
 admin.site.register(Brand)
 admin.site.register(Feature)
-
 
 @admin.register(Watch)
 class WatchAdmin(admin.ModelAdmin):

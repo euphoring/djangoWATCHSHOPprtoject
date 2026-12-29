@@ -1,6 +1,4 @@
 from django.db import models
-
-
 class Brand(models.Model):
     name = models.CharField("Назва", max_length=100)
     country = models.CharField("Країна", max_length=100)
