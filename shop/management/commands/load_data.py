@@ -1,7 +1,3 @@
-"""Заповнює базу початковими даними: python manage.py load_data
-
-Можна запускати кілька разів: дублікатів не буде.
-"""
 from django.core.management.base import BaseCommand
 
 from shop.models import Brand, Feature, Watch
@@ -11,7 +7,6 @@ class Command(BaseCommand):
     help = "Додає початкові бренди, особливості та годинники"
 
     def handle(self, *args, **options):
-        # ЗАМІНА: перевір і підправ описи, роки й ціни (зараз це заглушки).
         brands = {}
         for name, country, year, desc in [
             ("Casio", "Японія", 1946, "Відомий цифровими, кварцовими та ударостійкими годинниками."),
@@ -27,8 +22,6 @@ class Command(BaseCommand):
         for name in ["Цифровий дисплей", "Ударостійкий", "Дайвер", "Хронограф", "Сонячна батарея"]:
             features[name], _ = Feature.objects.get_or_create(name=name)
 
-        # (бренд, модель, рік, механізм, ціна, вінтаж, флагман, особливості)
-        # ЗАМІНА: додай або заміни моделі на свої.
         watches = [
             ("Casio", "Casiotron", 1974, "quartz", 300, True, False, ["Цифровий дисплей"]),
             ("Casio", "G-Shock DW-5000C", 1983, "quartz", 250, True, True, ["Цифровий дисплей", "Ударостійкий"]),
